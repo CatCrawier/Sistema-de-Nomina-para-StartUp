@@ -46,6 +46,39 @@ def registrar_empleado():
     empleados.append(empleado)
     print(f"\nEmpleado {nombre} registrado exitosamente")
 
+# Opcion 2
+
+def calcular_nomina():
+    print("\nCalcular nómina")
+
+    if not empleados:
+        print("\nNo hay empleados registrados")
+        return
+    
+    print(f"\n{'Nombre':<20} {'Salario Base':>14} {'Dias':>5}"
+    f"{'Auxilio':>10} {'Descuento':>11} {'Neto a Pagar':>14}")
+    print("-" * 80)
+
+    for empleado in empleados:
+        salario_proporcional = empleado["salario_base"] * (empleado["dias_trabajados"] / 30)
+
+        auxilio = auxilio_transporte if empleado["salario_base"] < tope_auxilio else 0
+
+        descuento = salario_proporcional * descuento_salud_pension
+
+        neto_a_pagar = salario_proporcional + auxilio - descuento
+
+        print(
+            f"{empleado['nombre']:<20}"
+            f"${empleado['salario_base']:>13,.0f}"
+            f"{empleado['dias_trabajados']:>5}"
+            f"${auxilio:>9,.0f}"
+            f"${descuento:>10,.0f}"
+            f"${neto_a_pagar:>13,.0f}"
+        )
+
+    print("-" * 80)
+
 # Menu principal
 
 def menu():
@@ -62,7 +95,7 @@ def menu():
         if opcion == "1":
             registrar_empleado()
         elif opcion == "2":
-            print("\n[Opcion 2 en desarrollo]")
+            calcular_nomina()
         elif opcion == "3":
             print("\nSaliendo del programa...\n")
             break
